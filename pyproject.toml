@@ -1,0 +1,30 @@
+# ==============================================================
+# pyproject.toml: identity, dependencies and settings of the tool
+# ==============================================================
+
+[project]
+name = "linux-hardening-check"
+version = "0.1.0"
+description = "Read-only Linux security audit tool based on the ANSSI-BP-028 guide"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S"]
+
+[tool.mypy]
+strict = true
